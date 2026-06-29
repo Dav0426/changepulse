@@ -1,0 +1,78 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Thème sombre — bleu nuit + violet doux + orange chaud */
+  :root,
+  .dark {
+    --bg: 222 48% 6%;
+    --surface: 221 38% 11%;
+    --surface2: 220 34% 15%;
+    --border: 219 26% 23%;
+    --text: 213 32% 94%;
+    --muted: 216 16% 64%;
+    --accent: 248 84% 72%;
+    --orange: 26 92% 62%;
+    --success: 150 60% 47%;
+    --danger: 0 75% 68%;
+    --warning: 42 92% 60%;
+  }
+  .light {
+    --bg: 220 34% 96%;
+    --surface: 0 0% 100%;
+    --surface2: 220 28% 93%;
+    --border: 218 22% 85%;
+    --text: 222 44% 14%;
+    --muted: 218 15% 40%;
+    --accent: 250 70% 58%;
+    --orange: 24 84% 48%;
+    --success: 150 56% 36%;
+    --danger: 0 64% 50%;
+    --warning: 38 80% 44%;
+  }
+
+  * { border-color: hsl(var(--border)); }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg text-ink font-sans antialiased; margin: 0; }
+  ::selection { background: hsl(var(--accent) / 0.3); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-surface shadow-card; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface2 px-2.5 py-1 text-xs font-medium text-muted; }
+  .focus-ring { @apply outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg; }
+  .animate-in { animation: cp-fade 0.3s ease both; }
+}
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}
+
+@keyframes cp-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cp-range::-webkit-slider-thumb {
+  -webkit-appearance: none; height: 18px; width: 18px; border-radius: 9999px;
+  background: hsl(var(--accent)); border: 3px solid hsl(var(--bg));
+  box-shadow: 0 0 0 1px hsl(var(--accent) / 0.5); cursor: pointer;
+}
+.cp-range::-moz-range-thumb {
+  height: 16px; width: 16px; border-radius: 9999px;
+  background: hsl(var(--accent)); border: 3px solid hsl(var(--bg)); cursor: pointer;
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  #print-report, #print-report * { visibility: visible !important; }
+  #print-report { position: absolute; left: 0; top: 0; width: 100%; padding: 24px 32px; background: #fff; color: #0b1020; }
+  @page { margin: 14mm; }
+}
